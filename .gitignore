@@ -1,0 +1,74 @@
+# ==========================================================
+# .gitignore raíz — SistemaLiquorSystem (LiquorSystem + LiquorSystem-Frontend)
+# Las reglas con "**/" aplican en cualquier nivel del repositorio.
+# ==========================================================
+
+# ---------- 1. Entorno y credenciales (NUNCA versionar) ----------
+**/.env
+**/.env.*
+!**/.env.example
+**/.env.local
+**/.env.*.bak
+**/*.env
+**/*.pem
+**/*.key
+**/auth.json
+
+# ---------- 2. Dependencias y compilación ----------
+**/vendor/
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/build/
+**/public/build/
+**/public/hot
+*.local
+
+# ---------- 3. Laravel: almacenamiento temporal, logs y caché ----------
+**/storage/*.key
+**/storage/logs/*
+!**/storage/logs/.gitignore
+**/storage/framework/cache/*
+!**/storage/framework/cache/.gitignore
+**/storage/framework/sessions/*
+!**/storage/framework/sessions/.gitignore
+**/storage/framework/views/*
+!**/storage/framework/views/.gitignore
+**/storage/pail/
+**/bootstrap/cache/*
+!**/bootstrap/cache/.gitignore
+**/public/storage
+**/.phpunit.cache/
+**/.phpunit.result.cache
+**/*.log
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/pnpm-debug.log*
+
+# ---------- 4. Respaldos de base de datos y temporales ----------
+**/*.sql
+**/*.sqlite
+**/*.sqlite3
+**/*.db
+**/*.bak
+**/*.tmp
+**/database/*.sqlite
+**/storage/app/backups/
+**/storage/app/private/*
+!**/storage/app/private/.gitignore
+
+# ---------- 5. Sistema operativo y editores ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.fleet/
+.nova/
+.zed/
