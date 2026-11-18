@@ -1,0 +1,35 @@
+========== VERSIONES ==========
+Laravel Framework 13.32.0
+PHP 8.5.11 (cli) (built: Sep 23 2026 17:41:29) (NTS)
+Copyright (c) The PHP Group
+
+========== RUTAS API ==========
+
+  GET|HEAD       api/test ................................................. routes/api.php:6
+  GET|HEAD       api/user ................................................ routes/api.php:13
+
+                                                                          Showing [2] routes
+
+
+========== MIGRACIONES ==========
+0001_01_01_000000_create_users_table.php
+0001_01_01_000001_create_cache_table.php
+0001_01_01_000002_create_jobs_table.php
+2026_09_17_224133_create_personal_access_tokens_table.php
+
+========== CONTROLADORES ==========
+app/Http/Controllers/Controller.php
+
+========== MODELOS ==========
+app/Models/User.php
+
+========== CONFIGURACION DE RUTAS ==========
+9:    ->withRouting(
+11:        api: __DIR__.'/../routes/api.php',
+15:    ->withMiddleware(function (Middleware $middleware): void {
+20:            fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
+
+========== DEPENDENCIAS RELEVANTES ==========
+12:        "php": "^8.3",
+13:        "laravel/framework": "^13.17",
+14:        "laravel/sanctum": "^4.0",
