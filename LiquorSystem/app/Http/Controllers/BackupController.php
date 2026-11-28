@@ -73,7 +73,7 @@ class BackupController extends Controller
         }
 
         $result = Process::timeout(600)
-            ->env(['MYSQL_PWD' => $db['password']])
+            ->env($this->processEnv($db))
             ->input(File::get($path))
             ->run(['mysql', '-h', $db['host'], '-P', (string) $db['port'], '-u', $db['username'], $db['database']]);
 
@@ -114,7 +114,7 @@ class BackupController extends Controller
         $name = sprintf('liquorsystem-%s-%s.sql', $label, now()->format('Y-m-d_His'));
 
         $result = Process::timeout(600)
-            ->env(['MYSQL_PWD' => $db['password']])
+            ->env($this->processEnv($db))
             ->run([
                 'mysqldump', '--no-tablespaces', '--single-transaction', '--routines',
                 '-h', $db['host'], '-P', (string) $db['port'], '-u', $db['username'], $db['database'],
@@ -149,5 +149,11 @@ class BackupController extends Controller
     private function connection(): array
     {
         return config('database.connections.mysql');
+    }
+
+    // En Windows, mysqldump necesita SYSTEMROOT para inicializar Winsock (si no, error 10106). En Linux no tiene efecto.
+    private function processEnv(array $db): array
+    {
+        return ['MYSQL_PWD' => $db['password'], 'SYSTEMROOT' => getenv('SYSTEMROOT') ?: 'C:\\Windows'];
     }
 }
